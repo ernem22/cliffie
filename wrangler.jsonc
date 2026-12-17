@@ -1,0 +1,19 @@
+// Cloudflare Pages (web sürümü + senkron API). 
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "cliffie",
+  // `npm run build:web` çıktısı; Pages Functions ./functions klasöründen otomatik alınır
+  "pages_build_output_dir": "./web/dist",
+  "compatibility_date": "2026-12-01",
+  "kv_namespaces": [
+    {
+      "binding": "WATCHFLOW_KV",
+      // `npx wrangler kv namespace create WATCHFLOW_KV` çıktısındaki id ile değiştir
+      "id": "REPLACE_WITH_KV_NAMESPACE_ID"
+    }
+  ]
+  // Gizli değerler BURAYA YAZILMAZ; `npx wrangler pages secret put <AD>` ile eklenir:
+  //   SYNC_TOKEN    (zorunlu) erişim anahtarı — yoksa API her isteği reddeder
+  //   TMDB_API_KEY  (önerilir) web'de film/dizi araması için sunucu tarafı TMDB anahtarı
+  // İsteğe bağlı değişken: ALLOWED_ORIGINS — API'yi başka bir kökten çağıracaksan (virgülle ayrılmış)
+}

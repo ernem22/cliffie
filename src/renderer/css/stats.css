@@ -1,0 +1,75 @@
+/* Cliffie — İstatistik (stx-*), liste ikonları, yarım bırakılan bölüm. Grafik yok: tipografi, ton basamağı, kısa cümle. */
+
+/* ---------- kahraman: toplam süre ---------- */
+.stx-hero{margin-top:var(--sp-6,24px);padding:28px 28px 22px;border-radius:var(--radius-surface);background:var(--bg-subtle)}
+.stx-big{display:flex;align-items:baseline;gap:10px;color:var(--fg-default)}
+.stx-big b{font-size:clamp(56px,8vw,96px);line-height:.92;letter-spacing:-.02em;font-weight:700}
+.stx-approx{font-size:clamp(28px,4vw,44px);color:var(--fg-subtle);font-weight:500}
+.stx-unit{font-size:20px;font-weight:600;color:var(--fg-muted)}
+.stx-lede{margin-top:10px;font-size:17px;color:var(--fg-muted)}
+.stx-trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;margin-top:26px}
+.stx-trio > div{display:flex;flex-direction:column;gap:2px;padding-left:14px;border-left:1px solid var(--border-subtle)}
+.stx-trio b{font-size:28px;line-height:1.1;font-weight:700;color:var(--fg-default)}
+.stx-trio span{font-size:13px;color:var(--fg-subtle)}
+.stx-foot{margin-top:20px;font-size:12px}
+
+/* ---------- kısa gerçekler ---------- */
+.stx-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.stx-fact{display:flex;flex-direction:column;gap:6px;min-width:0;padding:16px 18px;border-radius:var(--radius-surface);background:var(--bg-subtle)}
+.stx-fact.is-link{cursor:pointer;transition:background var(--duration-fast)}
+.stx-fact.is-link:hover,.stx-fact.is-link:focus-visible{background:var(--bg-interactive)}
+.stx-l{font-size:12.5px;color:var(--fg-subtle)}
+.stx-v{font-size:25px;line-height:1.15;font-weight:700;color:var(--fg-default);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.stx-v small{margin-left:5px;font-size:14px;font-weight:600;color:var(--fg-muted)}
+.stx-n{font-size:13px;line-height:1.4;color:var(--fg-muted);overflow-wrap:anywhere}
+.stx-hint{margin-top:12px;font-size:13px}
+
+/* ---------- türe göre ---------- */
+.stx-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stx-type{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:var(--radius-surface);background:var(--bg-subtle)}
+.stx-tl{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--fg-muted)}
+.stx-type b{font-size:24px;line-height:1.1;color:var(--fg-default)}
+.stx-type b small{font-size:13px;font-weight:600;color:var(--fg-muted)}
+.stx-type .faint{font-size:13px}
+
+/* ---------- yapım satırları ---------- */
+.stx-list{display:flex;flex-direction:column;gap:6px}
+.stx-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:12px;padding:7px 14px 7px 8px;border-radius:var(--radius-surface);background:var(--bg-subtle);cursor:pointer;transition:background var(--duration-fast)}
+.stx-row:hover,.stx-row:focus-visible{background:var(--bg-interactive)}
+.stx-th{display:block;width:36px;height:54px;border-radius:6px;overflow:hidden;background:var(--bg-interactive)}
+.stx-th img{width:100%;height:100%;object-fit:cover;display:block}
+.stx-rt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.stx-rt b{font-size:14.5px;color:var(--fg-default)}
+.stx-rt span{font-size:12.5px}
+.stx-rr{font-size:18px;font-weight:700;color:var(--fg-default);white-space:nowrap}
+.stx-rr small{margin-left:3px;font-size:12px;font-weight:600;color:var(--fg-subtle)}
+.stx-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.stx-h3{margin:0 0 8px;font-family:var(--font-body);font-stretch:100%;font-size:14px;font-weight:600;letter-spacing:0;color:var(--fg-muted);text-transform:none}
+
+@media (max-width:760px){
+  .stx-hero{padding:22px 18px 18px}
+  .stx-types{grid-template-columns:1fr}
+}
+
+/* ---------- liste ikonları ---------- */
+/* Rayda çok liste olabilir: liste bölümü kaydırılır, ipucu kırpılmasın diye sabit konumlanır (yer JS'te). */
+.sidebar .side-lists{flex:0 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:2px 4px 14px;-webkit-mask-image:linear-gradient(#000 calc(100% - 14px),transparent);mask-image:linear-gradient(#000 calc(100% - 14px),transparent)}
+.sidebar .side-lists::-webkit-scrollbar{display:none}
+.sidebar .side-list{flex:none}
+.sidebar .side-lists .tip{position:fixed;left:var(--tip-x,80px);top:var(--tip-y,-100px)}
+
+.le-icon{display:grid;place-items:center;flex:none;width:32px;height:32px;padding:0;border:0;border-radius:var(--radius-control);background:none;color:color-mix(in oklab,var(--c) 70%,var(--fg-muted));cursor:pointer;transition:background var(--duration-fast),color var(--duration-fast)}
+.le-icon:hover,.le-icon:focus-visible{background:var(--bg-interactive);color:var(--c)}
+
+.menu-grid{display:grid;grid-template-columns:repeat(6,36px);gap:4px;padding:4px 6px}
+.menu-gi{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:var(--radius-control);background:none;color:var(--fg-muted);cursor:pointer;transition:background var(--duration-fast),color var(--duration-fast)}
+.menu-gi:hover,.menu-gi:focus-visible{background:var(--bg-subtle);color:var(--fg-default)}
+.menu-gi.on{background:var(--bg-interactive);color:var(--fg-default);box-shadow:inset 0 0 0 1.5px var(--border-default)}
+
+/* ---------- yarım bırakılan bölüm ---------- */
+/* Bölüm kutusu yarısı dolu: izlendi yeşilinin yarısı, sırada (aksan) olsa da okunur */
+.ep.h{background:linear-gradient(90deg,color-mix(in oklab,var(--st-watching) 34%,var(--bg-interactive)) 50%,var(--bg-interactive) 50%);color:var(--fg-default)}
+.ep.h.n{background:linear-gradient(90deg,var(--accent-solid) 50%,color-mix(in oklab,var(--accent-solid) 40%,var(--bg-interactive)) 50%);color:var(--accent-on-solid)}
+.eps-hint{margin-top:12px;font-size:12.5px}
+.td-halfnote{flex:none;margin:0 2px 0 8px;padding:1px 7px;border-radius:999px;background:color-mix(in oklab,var(--st-watching) 16%,transparent);color:var(--fg-default);font-size:12px;font-weight:600;white-space:nowrap}
+.td-half-btn{display:inline-flex;align-items:center;gap:6px}

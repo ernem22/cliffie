@@ -1,0 +1,4 @@
+# Yerel deneme için: bu dosyayı .dev.vars olarak kopyala (git'e girmez) ve değerleri doldur.
+# `npm run dev:web` → http://localhost:8788
+SYNC_TOKEN=yerel-deneme-anahtari
+TMDB_API_KEY=

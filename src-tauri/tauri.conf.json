@@ -1,0 +1,63 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Cliffie",
+  "version": "1.0.0",
+  "identifier": "com.macidko.watchflow",
+  "build": {
+    "frontendDist": "../tauri/dist",
+    "beforeDevCommand": "node scripts/build-tauri-frontend.js",
+    "beforeBuildCommand": "node scripts/build-tauri-frontend.js"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Cliffie",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 900,
+        "minHeight": 600,
+        "center": true,
+        "decorations": false,
+        "backgroundColor": "#080a0f"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "ernem22",
+    "copyright": "© 2026 ernem22 · MIT",
+    "category": "Entertainment",
+    "shortDescription": "Film, dizi ve anime takip uygulaması",
+    "longDescription": "Film, dizi ve animelerde nerede kaldığını, sırada ne olduğunu ve hangi yapımların birbirinin devamı olduğunu takip eden masaüstü izleme günlüğü.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "embedBootstrapper"
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["Turkish", "English"],
+        "displayLanguageSelector": true,
+        "installerIcon": "icons/icon.ico",
+        "headerImage": "installer/header.bmp",
+        "sidebarImage": "installer/sidebar.bmp",
+        "uninstallerIcon": "icons/icon.ico",
+        "uninstallerHeaderImage": "installer/header.bmp",
+        "startMenuFolder": "Watchflow",
+        "compression": "lzma"
+      }
+    }
+  }
+}

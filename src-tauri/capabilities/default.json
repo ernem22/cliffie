@@ -1,0 +1,95 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Ana pencere izinleri (yalnızca gereken fs, dialog, http, opener, process)",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "core:window:allow-minimize",
+    "core:window:allow-close",
+    "core:window:allow-destroy",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-start-dragging",
+    "dialog:default",
+    "opener:default",
+    "process:allow-restart",
+    "fs:allow-exists",
+    "fs:allow-mkdir",
+    "fs:allow-read-text-file",
+    "fs:allow-write-text-file",
+    "fs:allow-copy-file",
+    "fs:allow-remove",
+    {
+      "identifier": "fs:scope",
+      "allow": [
+        {
+          "path": "$APPDATA"
+        },
+        {
+          "path": "$APPDATA/**/*"
+        }
+      ]
+    },
+    {
+      "identifier": "fs:allow-read-text-file",
+      "allow": [
+        {
+          "path": "$DATA/watchflow/watchlist.json"
+        },
+        {
+          "path": "$DATA/watchflow/watchflow-settings.json"
+        }
+      ]
+    },
+    {
+      "identifier": "fs:allow-exists",
+      "allow": [
+        {
+          "path": "$DATA/watchflow/watchlist.json"
+        },
+        {
+          "path": "$DATA/watchflow/watchflow-settings.json"
+        }
+      ]
+    },
+    {
+      "identifier": "fs:allow-stat",
+      "allow": [
+        {
+          "path": "$DATA/watchflow/watchlist.json"
+        }
+      ]
+    },
+    {
+      "identifier": "http:default",
+      "allow": [
+        {
+          "url": "https://api.themoviedb.org/*"
+        },
+        {
+          "url": "https://graphql.anilist.co/*"
+        },
+        {
+          "url": "https://kitsu.io/*"
+        },
+        {
+          "url": "https://api.jikan.moe/*"
+        },
+        {
+          "url": "https://*/api/watchlist"
+        },
+        {
+          "url": "https://*/api/tmdb/*"
+        },
+        {
+          "url": "http://localhost:*/api/*"
+        },
+        {
+          "url": "http://127.0.0.1:*/api/*"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+/* ---------- kabuk: kenar çubuğu + üst çubuk + içerik ---------- */
+.app {
+  display: grid;
+  grid-template-columns: var(--side-w) minmax(0, 1fr);
+  height: 100vh;
+  background:
+    radial-gradient(900px 520px at 12% -8%, var(--glow), transparent 62%),
+    radial-gradient(700px 480px at 100% 0%, color-mix(in oklab, var(--st-watching) 5%, transparent), transparent 60%),
+    var(--bg);
+}
+
+/* ---------- kenar çubuğu ---------- */
+.sidebar {
+  display: flex; flex-direction: column;
+  padding: 14px 12px 12px;
+  background: var(--bg-side);
+  border-right: 1px solid var(--line);
+  min-height: 0;
+  -webkit-app-region: drag;
+  --app-drag: drag; /* Tauri: sürükleme JS ile (bootstrap.js), bkz. refine.css platform-tauri */
+}
+.sidebar button, .sidebar a { -webkit-app-region: no-drag; --app-drag: no-drag; }
+
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 8px 14px;
+}
+.brand-mark {
+  width: 34px; height: 34px; border-radius: var(--r-sm); display: grid; place-items: center;
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: var(--shadow-control);
+}
+.brand-name { font-family: var(--font-display); font-weight: 750; font-size: 19px; letter-spacing: -.03em; }
+.brand-name small { display: block; font-family: var(--font-body); font-weight: 600; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); margin-top: -3px; }
+
+.side-add {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 11px 14px; margin-bottom: 14px;
+  border-radius: var(--r-sm);
+  background: var(--accent); color: var(--accent-ink);
+  font-weight: 700; font-size: 14px;
+  box-shadow: var(--shadow-control);
+  transition: transform var(--t-fast) var(--ease), filter var(--t-fast);
+}
+.side-add:hover { filter: brightness(1.07); transform: translateY(-1px); }
+.side-add:active { transform: translateY(0) scale(.985); }
+.side-add .kbd { margin-left: auto; background: color-mix(in oklab, var(--accent-ink) 14%, transparent); color: var(--accent-ink); border-color: transparent; }
+
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav-item {
+  position: relative;
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 12px; border-radius: var(--r-sm);
+  color: var(--text-2); font-weight: 600; text-align: left;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.nav-item:hover { background: var(--surface-2); color: var(--text); }
+.nav-item.is-active { background: var(--surface-3); color: var(--text); }
+.nav-item.is-active::before {
+  content: ''; position: absolute; left: -12px; top: 9px; bottom: 9px; width: 3px; border-radius: var(--r-sm); background: var(--accent);
+}
+.nav-item .nav-count { margin-left: auto; font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; font-weight: 600; }
+.nav-item .nav-dot { margin-left: auto; width: 8px; height: 8px; border-radius: var(--r-sm); background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+.side-label { margin: 18px 12px 6px; font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); }
+.side-lists { display: flex; flex-direction: column; gap: 1px; }
+.side-list {
+  display: flex; align-items: center; gap: 10px; padding: 7px 12px; border-radius: var(--r-sm);
+  color: var(--text-2); font-weight: 550; text-align: left; font-size: 13.5px;
+}
+.side-list:hover { background: var(--surface-2); color: var(--text); }
+.side-list .dot { width: 8px; height: 8px; border-radius: var(--r-sm); background: var(--c, var(--text-3)); }
+.side-list .n { margin-left: auto; color: var(--text-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+.side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 2px; padding-top: 10px; border-top: 1px solid var(--line); }
+.side-foot .ver { padding: 6px 12px 0; font-size: 11px; color: var(--text-3); }
+
+/* ---------- ana alan ---------- */
+.main { display: flex; flex-direction: column; min-width: 0; min-height: 0; position: relative; }
+
+.titlebar {
+  height: var(--bar-h); flex: none;
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 0 0 28px;
+  -webkit-app-region: drag;
+  --app-drag: drag;
+}
+.titlebar > * { -webkit-app-region: no-drag; --app-drag: no-drag; }
+.titlebar .spacer { flex: 1; -webkit-app-region: drag; --app-drag: drag; }
+
+.cmd-trigger {
+  display: flex; align-items: center; gap: 10px;
+  width: min(460px, 46vw); height: 38px; padding: 0 12px 0 14px;
+  border-radius: var(--r-sm); border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--surface) 80%, transparent);
+  color: var(--text-3); text-align: left;
+  transition: border-color var(--t-fast), background var(--t-fast), color var(--t-fast);
+}
+.cmd-trigger:hover { border-color: var(--line-strong); color: var(--text-2); background: var(--surface); }
+.cmd-trigger span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.win-controls { display: flex; height: var(--bar-h); margin-left: auto; }
+.win-btn { width: 46px; display: grid; place-items: center; color: var(--text-2); transition: background var(--t-fast), color var(--t-fast); }
+.win-btn:hover { background: var(--surface-3); color: var(--text); }
+.win-btn.close:hover { background: var(--danger-solid); color: var(--on-solid); }
+.win-btn .i-restore { display: none; }
+.is-maximized .win-btn .i-max { display: none; }
+.is-maximized .win-btn .i-restore { display: block; }
+.platform-web .win-controls { display: none; }
+
+.view { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; scroll-behavior: smooth; }
+.view-inner { padding: 8px 32px 56px 28px; max-width: 1480px; margin: 0 auto; animation: view-in var(--t-slow) var(--ease) both; }
+@keyframes view-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- banner ---------- */
+.banner {
+  display: flex; align-items: center; gap: 12px; margin: 0 28px 4px;
+  padding: 10px 14px; border-radius: var(--r-sm);
+  background: color-mix(in oklab, var(--st-paused) 12%, var(--surface));
+  border: 1px solid color-mix(in oklab, var(--st-paused) 35%, transparent);
+  font-size: 13.5px;
+}
+.banner .grow { flex: 1; }
+
+/* ---------- dar pencere: kenar çubuğu simge çubuğuna iner ---------- */
+@media (max-width: 1060px) {
+  :root { --side-w: 72px; }
+  .brand-name, .side-add span, .side-add .kbd, .nav-item span.lbl, .nav-item .nav-count, .side-label, .side-lists, .side-foot .ver { display: none; }
+  .brand { justify-content: center; padding-inline: 0; }
+  .side-add { justify-content: center; padding: 11px 0; }
+  .nav-item { justify-content: center; padding: 11px 0; }
+  .nav-item.is-active::before { left: -12px; }
+  .nav-item .nav-dot { position: absolute; top: 8px; right: 14px; margin: 0; }
+  .view-inner { padding-inline: 20px; }
+  .titlebar { padding-left: 20px; }
+}

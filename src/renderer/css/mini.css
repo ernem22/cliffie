@@ -1,0 +1,105 @@
+/* Cliffie mini pencere: yüzen balon + "Sırada" çarkı. Pencere saydam; yalnız balon ve panel boyanır. */
+html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+body {
+  display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 8px;
+  font-family: var(--font-body); color: var(--fg-default, #eee);
+  user-select: none; -webkit-user-select: none;
+}
+body.ay-b { flex-direction: column; }  /* balon altta, panel üstünde */
+body.ax-r { align-items: flex-end; }
+
+/* ---------- balon ---------- */
+.bubble {
+  flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  background: var(--accent-solid, #e8a33d); color: var(--accent-on-solid, #111);
+  transition: transform .18s var(--ease, ease);
+}
+.bubble svg { margin-left: 2px; }
+.bubble:hover { transform: scale(1.06); }
+.bubble:active, body.dragging .bubble { transform: scale(.94); cursor: grabbing; }
+body.open .bubble { transform: scale(.9); }
+.bubble:focus-visible { outline: 2px solid var(--fg-default, #fff); outline-offset: -4px; }
+
+/* ---------- panel ---------- */
+.panel {
+  display: none; flex: none; width: 184px; height: 380px; box-sizing: border-box;
+  flex-direction: column; border-radius: 18px; overflow: hidden;
+  background: var(--bg-surface, #12141a); border: 1px solid var(--surface-3, rgba(255,255,255,.08));
+}
+body.open .panel { display: flex; animation: pop .16s var(--ease, ease) both; }
+body.open.ay-b .panel { transform-origin: bottom; }
+@keyframes pop { from { opacity: 0; transform: scale(.96); } }
+
+.ph { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 10px 10px 6px 14px; }
+.ph-t { font-size: 13px; font-weight: 650; color: var(--fg-default, #eee); }
+.ph-open {
+  width: 26px; height: 26px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 8px;
+  background: transparent; color: var(--fg-muted, #999); cursor: pointer;
+}
+.ph-open:hover { background: var(--bg-interactive-hover, rgba(255,255,255,.08)); color: var(--fg-default, #fff); }
+
+/* Çark: dikey kaydırma, ortadaki poster tam boy; uzaklaştıkça küçülüp solar. */
+.wheel {
+  flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: none;
+  scroll-snap-type: y mandatory; overscroll-behavior: contain;
+  padding: 92px 0; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+}
+.wheel::-webkit-scrollbar { display: none; }
+.empty { margin: auto 16px; font-size: 12.5px; line-height: 1.45; color: var(--fg-muted, #999); text-align: center; }
+.empty[hidden] { display: none; }
+
+.it {
+  position: relative; flex: none; width: 120px; aspect-ratio: 2 / 3; border-radius: 12px; overflow: hidden;
+  scroll-snap-align: center; cursor: pointer; background: var(--surface-2, #1b1e26);
+  animation: wheel linear both; animation-timeline: view(block); animation-range: cover;
+}
+@keyframes wheel {
+  0%   { transform: scale(.72); opacity: .35; }
+  50%  { transform: scale(1);   opacity: 1; }
+  100% { transform: scale(.72); opacity: .35; }
+}
+.it img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.it .shade { position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(8,10,15,.92)); }
+.it .ep {
+  position: absolute; left: 0; right: 0; bottom: 16px; text-align: center;
+  font-size: 19px; font-weight: 750; letter-spacing: -.01em; color: var(--accent-text, #f2b25c);
+  font-variant-numeric: tabular-nums;
+}
+.it .note { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font-size: 10px; color: rgba(255,255,255,.7); }
+.it .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.14); }
+.it .bar i { display: block; height: 100%; background: rgba(255,255,255,.75); transition: width .25s var(--ease, ease); }
+.it.no-next .ep { color: rgba(255,255,255,.75); }
+.it.done .ep { color: #fff; }
+.it .hint {
+  position: absolute; left: 6px; right: 6px; top: 6px; padding: 3px 0; border-radius: 6px; text-align: center;
+  font-size: 9.5px; font-weight: 600; line-height: 1.2; color: rgba(255,255,255,.9); background: rgba(8,10,15,.78);
+  opacity: 0; transform: translateY(-3px); transition: opacity .15s var(--ease, ease), transform .15s var(--ease, ease);
+  pointer-events: none;
+}
+.it:hover .hint { opacity: 1; transform: none; }
+.it:hover .shade { background: linear-gradient(transparent 35%, rgba(8,10,15,.95)); }
+
+.ep.bump { animation: bump .32s var(--ease, ease); }
+@keyframes bump { 0% { transform: translateY(8px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.it.nope .ep { animation: nope .28s ease; }
+@keyframes nope { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble, .ep.bump, .it.nope .ep, body.open .panel { transition: none; animation: none; }
+}
+
+/* ---------- yarım bıraktım düğmesi (sağ üst) ---------- */
+.it .hint { right: 36px; }
+.it .hb {
+  position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  background: rgba(8,10,15,.78); color: rgba(255,255,255,.9);
+  opacity: 0; transition: opacity .15s var(--ease, ease), background .15s var(--ease, ease);
+}
+.it .hb[hidden] { display: none; }
+.it:hover .hb, .it .hb:focus-visible { opacity: 1; }
+.it .hb:hover { background: rgba(8,10,15,.95); }
+.it.half .hb { opacity: 1; background: var(--accent-solid, #e8a33d); color: var(--accent-on-solid, #111); }
+.it.half .note { color: var(--fg-default, #fff); font-weight: 600; }

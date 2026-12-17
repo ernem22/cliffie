@@ -1,0 +1,38 @@
+[package]
+name = "watchflow"
+version = "1.0.0"
+description = "Film, dizi ve anime takip uygulaması"
+authors = ["ernem22"]
+edition = "2021"
+license = "MIT"
+
+[lib]
+name = "watchflow_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-fs = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-http = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-process = "2"
+
+# Aynı anda iki kopya aynı watchlist.json'a yazmasın (veri güvenliği): ikinci açılış mevcut pencereyi öne getirir.
+[target.'cfg(any(target_os = "windows", target_os = "macos", target_os = "linux"))'.dependencies]
+tauri-plugin-single-instance = "2"
+
+# Gizli pencerede WebView2 bellek hedefini "düşük"e çekmek için (ICoreWebView2_19). Sürümler wry'ın kullandığıyla aynı olmalı.
+[target.'cfg(windows)'.dependencies]
+webview2-com = "0.39"
+windows-core = "0.62"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

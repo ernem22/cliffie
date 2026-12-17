@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost">
+  <title>Cliffie</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/mini.css">
+</head>
+<body>
+  <section class="panel" aria-label="Sırada">
+    <header class="ph">
+      <span class="ph-t" data-l="title">Sırada</span>
+      <button class="ph-open" data-open data-l-title="open" title="Cliffie'yi aç" aria-label="Cliffie'yi aç">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+      </button>
+    </header>
+    <div class="wheel" role="list"></div>
+    <p class="empty" hidden></p>
+  </section>
+  <button class="bubble" aria-label="Cliffie">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><defs><clipPath id="cfA"><rect width="12.6" height="24"/></clipPath><clipPath id="cfB"><rect x="14.2" width="10" height="24"/></clipPath></defs><path d="M5 3.5V20.5L19.5 12z" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" clip-path="url(#cfA)"/><g transform="translate(.7 2) rotate(26 14.2 12)"><path d="M5 3.5V20.5L19.5 12z" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" clip-path="url(#cfB)"/></g></svg>
+  </button>
+  <script src="mini.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "format": "dsv-dna-v2",
+  "slug": "gece-seansi",
+  "name": "Gece Seansı",
+  "mode": "dark",
+  "traits": {
+    "surface": "flat-tonal",
+    "ctaStrategy": "accent",
+    "navStyle": "canvas",
+    "corners": "subtle",
+    "density": "comfortable",
+    "motion": "fluid",
+    "labelStyle": "plain"
+  },
+  "seeds": {
+    "neutral": {
+      "hue": 262,
+      "chroma": 0.014
+    },
+    "accent": "#FFB547",
+    "info": "#5B9BF0",
+    "danger": "#E0465A",
+    "success": "#3FB27F",
+    "warning": "#E08A1E"
+  },
+  "typography": {
+    "heading": "'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif",
+    "body": "'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif",
+    "mono": "'JetBrains Mono', ui-monospace, monospace"
+  },
+  "overrides": {
+    "dark": {
+      "--font-heading": "'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif",
+      "--font-body": "'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif",
+      "--label-font": "var(--font-body)",
+      "--heading-weight": "650",
+      "--heading-tracking": "-0.012em",
+      "--heading-stretch": "86%",
+      "--label-transform": "none",
+      "--label-tracking": "0",
+      "--label-size": "0.75rem",
+      "--btn-weight": "600",
+      "--card-border": "transparent"
+    },
+    "light": {}
+  }
+}

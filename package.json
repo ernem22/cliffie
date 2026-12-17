@@ -1,0 +1,24 @@
+{
+  "name": "cliffie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Film, dizi ve anime takip uygulaması",
+  "scripts": {
+    "test": "node --test tests/",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "build:tauri-frontend": "node scripts/build-tauri-frontend.js",
+    "build:web": "node scripts/build-frontend.js web",
+    "dev:web": "node scripts/build-frontend.js web && wrangler pages dev --port 8788",
+    "deploy:web": "node scripts/deploy-web.js"
+  },
+  "author": "ernem22",
+  "license": "MIT",
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
+    "wrangler": "^4.173.1"
+  }
+}
